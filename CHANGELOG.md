@@ -1,6 +1,6 @@
 # pico-dragonslair
 
-An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output.
+An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
 
 # General Info
 

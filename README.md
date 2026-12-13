@@ -1,6 +1,6 @@
 # pico-dragonslair
 
-**pico-dragonslair** is an emulator of the laserdisc arcade game **Dragon's Lair** (Cinematronics, 1983) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. It emulates the original US board (revision F2): the Zilog Z80 CPU, the AY-3-8910 sound chip and the LED scoreboard. It also emulates, at command level, the Pioneer LD-V1000 laserdisc player that supplies all pictures and sound of the game. The laserdisc is played from the SD card. The board is a port of [MAME](https://www.mamedev.org/)'s Dragon's Lair driver and Z80 core. The laserdisc player follows [Hypseus Singe](https://github.com/DirtBagXon/hypseus-singe), the successor of DAPHNE.
+**pico-dragonslair** is an emulator of the laserdisc arcade game **Dragon's Lair** (Cinematronics, 1983) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck). It emulates the original US board (revision F2): the Zilog Z80 CPU, the AY-3-8910 sound chip and the LED scoreboard. It also emulates, at command level, the Pioneer LD-V1000 laserdisc player that supplies all pictures and sound of the game. The laserdisc is played from the SD card. The board is a port of [MAME](https://www.mamedev.org/)'s Dragon's Lair driver and Z80 core. The laserdisc player follows [Hypseus Singe](https://github.com/DirtBagXon/hypseus-singe), the successor of DAPHNE.
 
 It uses the same menu, display, audio and controller framework as this family of emulators:
 
