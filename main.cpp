@@ -165,7 +165,7 @@ int8_t g_settings_visibility_dlair[MOPT_COUNT] = {
     [MOPT_FONT_COLOR] = 0,
     [MOPT_FONT_BACK_COLOR] = 0,
     [MOPT_FRUITJAM_VUMETER] = ENABLE_VU_METER,
-    [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8),
+    [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19),
     [MOPT_DMG_PALETTE] = 0,                        // Game Boy
     [MOPT_BORDER_MODE] = 0,                        // Game Boy
     [MOPT_RAPID_FIRE_ON_A] = 0,                    // the sword is not a fire button
@@ -215,20 +215,12 @@ static inline uint16_t *fbLine(int line)
 
 static inline uint16_t rgb(uint8_t r, uint8_t g, uint8_t b)
 {
-#if HSTX
-    return (uint16_t)(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3));
-#else
-    return (uint16_t)(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4));
-#endif
+    return FRENS_RGB(r, g, b); // RGB555 (HDMI, LCD) or RGB444 (PicoDVI)
 }
 
 static inline uint32_t frameCounter()
 {
-#if HSTX
-    return hstx_getframecounter();
-#else
-    return dvi_->getFrameCounter();
-#endif
+    return Frens::Video::frameCount();
 }
 
 // ---------------------------------------------------------------------------

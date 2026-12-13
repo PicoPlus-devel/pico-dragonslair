@@ -1,6 +1,6 @@
 # pico-dragonslair
 
-**pico-dragonslair** is an emulator of the laserdisc arcade game **Dragon's Lair** (Cinematronics, 1983) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. It emulates the original US board (revision F2): the Zilog Z80 CPU, the AY-3-8910 sound chip and the LED scoreboard. It also emulates, at command level, the Pioneer LD-V1000 laserdisc player that supplies all pictures and sound of the game. The laserdisc is played from the SD card. The board is a port of [MAME](https://www.mamedev.org/)'s Dragon's Lair driver and Z80 core. The laserdisc player follows [Hypseus Singe](https://github.com/DirtBagXon/hypseus-singe), the successor of DAPHNE.
+**pico-dragonslair** is an emulator of the laserdisc arcade game **Dragon's Lair** (Cinematronics, 1983) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck). It emulates the original US board (revision F2): the Zilog Z80 CPU, the AY-3-8910 sound chip and the LED scoreboard. It also emulates, at command level, the Pioneer LD-V1000 laserdisc player that supplies all pictures and sound of the game. The laserdisc is played from the SD card. The board is a port of [MAME](https://www.mamedev.org/)'s Dragon's Lair driver and Z80 core. The laserdisc player follows [Hypseus Singe](https://github.com/DirtBagXon/hypseus-singe), the successor of DAPHNE.
 
 It uses the same menu, display, audio and controller framework as this family of emulators:
 
@@ -111,12 +111,28 @@ pico-dragonslair runs on every RP2350 configuration of this family. It requires 
 | 15 | Olimex RP2040-PICO-PC with a Raspberry Pi Pico 2 | HSTX | `picoDragonsLair_OlimexPicoPC_arm.uf2` |
 | 17 | Pico Computer 3 | HSTX | `picoDragonsLair_PicoComputer3_arm.uf2` |
 | 18 | PCB for the Waveshare RP2350-PiZero | HSTX | `picoDragonsLair_WaveShareRP2350PiZeroLiuPCB_arm_piousb.uf2` |
+| 19 | Adafruit Fruit Jam with the Fruit Jam Touch Deck 2.8" | LCD | `picoDragonsLair_AdafruitFruitJamTouchDeck_arm_piousb.uf2` |
 
 The [PCB for the Waveshare RP2350-PiZero](https://github.com/PicoPlus-devel/pico-infonesPlus#pcb-with-waveshare-rp2350-pizero) (HW_CONFIG 18), designed by Liu Szuping.
 
+The Adafruit Fruit Jam can also be used with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor (HW_CONFIG 19); see [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
+
 For wiring and assembly instructions, see the setup sections of the [pico-infonesPlus README](https://github.com/PicoPlus-devel/pico-infonesPlus#setup). To flash a board, hold BOOTSEL while connecting it over USB, then copy the `.uf2` file onto the USB drive that appears.
 
-Audio is sent over HDMI. Boards with an I2S DAC (configurations 8, 13, 14, 17 and 18) can use it instead through the *External Audio* setting; on the Fruit Jam, plugging in headphones selects it automatically. Configuration 15 also plays the sound on its PWM audio jack.
+Audio is sent over HDMI. Boards with an I2S DAC (configurations 8, 13, 14, 17 and 18) can use it instead through the *External Audio* setting; on the Fruit Jam, plugging in headphones selects it automatically. Configuration 15 also plays the sound on its PWM audio jack. Configuration 19 has no HDMI output and always plays the sound through the speaker or the headphone jack of the Fruit Jam.
+
+***
+
+## Fruit Jam Touch Deck
+
+<img src="docs/images/TouchDeck.jpg" width="400" alt="The Fruit Jam Touch Deck 2.8-inch display (Rev A) on a Fruit Jam">
+
+The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a 320 x 240 display that plugs onto the Fruit Jam and is used instead of a monitor. There is no HDMI output. Flash `picoDragonsLair_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead of the Fruit Jam binary.
+
+- The picture is shown as on a monitor, one pixel of the game to one pixel of the display.
+- The settings menu does not offer the screen mode, the scanline type, *External Audio* or the overscan fix for the menus: the display has no scanlines and no overscan, and the sound always comes from the speaker or the headphone jack of the Fruit Jam.
+- The touch screen and the buttons of the Touch Deck are not used.
+- The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in USB drive mode also as a drive. Entering and leaving USB drive mode disconnects and reconnects the serial port for about a second, as the drive is added to it and removed again.
 
 ***
 

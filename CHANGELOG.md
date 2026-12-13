@@ -1,6 +1,6 @@
 # pico-dragonslair
 
-An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output.
+An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
 
 # General Info
 
@@ -15,6 +15,11 @@ An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for
 > The game data is not included. Besides MAME's `dlair.zip`, the laserdisc is needed: it is converted once on a computer from MAME's `dlair.chd` into the file `lair.pld`, with [ld2pico.exe](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/ld2pico.exe). See the readme.
 
 # Changelog
+
+## Next release
+
+- The game now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-dragonslair#fruit-jam-touch-deck) in the readme.
+- A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 
 ## v0.2_bl
 
@@ -67,6 +72,7 @@ Wiring and assembly are the same as for the NES emulator; see the [pico-infonesP
 |:--|:--|
 | Adafruit Metro RP2350 | [picoDragonsLair_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitMetroRP2350_arm.uf2) |
 | Adafruit Fruit Jam | [picoDragonsLair_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitFruitJam_arm_piousb.uf2) |
+| Adafruit Fruit Jam with the Fruit Jam Touch Deck | [picoDragonsLair_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
 | Adafruit Feather RP2350 with TLV320DAC3100 | [picoDragonsLair_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 | Waveshare RP2350-PiZero | [picoDragonsLair_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_WaveShareRP2350PiZero_arm_piousb.uf2) |
 

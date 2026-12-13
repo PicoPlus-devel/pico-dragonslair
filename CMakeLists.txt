@@ -240,7 +240,8 @@ target_compile_definitions(${projectname} PRIVATE DL_SD_FAST_HZ=${DL_SD_FAST_HZ}
 if(DL_STATS)
     target_compile_definitions(${projectname} PRIVATE DL_STATS=1)
 endif()
-if(GPIOHSTXD0 EQUAL 0)
+# The LCD of HW_CONFIG 19 (FRENS_LCD) takes the HSTX settings: it has the same framebuffer.
+if(GPIOHSTXD0 EQUAL 0 AND NOT FRENS_LCD)
     # PicoDVI: its TMDS encoder tables share SCRATCH_X with core1's stack, so
     # keep the SDK's default core1 stack and 3 KB for core0, as the sibling
     # emulators do. A 4 KB core1 stack overflows SCRATCH_X here.
