@@ -1,5 +1,7 @@
 # pico-dragonslair
 
+**v0.3** adds support for the Adafruit Fruit Jam Touch Deck, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+
 An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
 
 # General Info
@@ -20,6 +22,7 @@ An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for
 
 - The game now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-dragonslair#fruit-jam-touch-deck) in the readme.
 - A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
+- *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
 
 ## v0.2_bl
 

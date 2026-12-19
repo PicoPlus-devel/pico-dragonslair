@@ -168,7 +168,7 @@ The frame rate display (START + A, or *FPS Overlay* in the settings menu) shows 
 
 ## Settings menu
 
-**SELECT + START** opens the settings menu during the game. It offers the screen mode with or without scanlines, the FPS overlay, audio on/off, the external audio output, the Fruit Jam volume and VU meter, *Reset Game*, the controller test, BOOTSEL mode and USB drive mode. When started from pico-bootLoader, it also offers *Return to boot loader*.
+**SELECT + START** opens the settings menu during the game. It offers the screen mode with or without scanlines, the FPS overlay, audio on/off, the external audio output, the volume of the speaker or audio jack on the Fruit Jam, the Feather RP2350 with the TLV320DAC3100 and the Olimex RP2040-PICO-PC (a short tune plays while it is selected), the Fruit Jam VU meter, *Reset Game*, the controller test, BOOTSEL mode and USB drive mode. When started from pico-bootLoader, it also offers *Return to boot loader*.
 
 The settings are stored on the SD card in `/settings_ARC.dat`, a file shared by all arcade games of this family. The game has no save states, and high scores are not kept after a reset or power cycle.
 
