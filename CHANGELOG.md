@@ -1,8 +1,8 @@
 # pico-dragonslair
 
-**v0.3** adds support for the Adafruit Fruit Jam Touch Deck, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+**v0.3.1** adds support for the PicoPocket and PicoPocket Royale handhelds.
 
-An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
+An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 # General Info
 
@@ -18,21 +18,16 @@ An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for
 
 # Changelog
 
+## v0.3.1
+
+- **PicoPocket and PicoPocket Royale.** The game now runs on these handhelds with a Raspberry Pi Pico 2, with their own display, buttons and speaker, standalone or started from pico-bootLoader. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-dragonslair#picopocket-and-picopocket-royale) in the readme.
+
 ## v0.3
 
 - The game now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-dragonslair#fruit-jam-touch-deck) in the readme.
 - A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 - *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
 - Includes the changes of v0.2_bl (see [HISTORY.md](https://github.com/PicoPlus-devel/pico-dragonslair/blob/main/HISTORY.md)), which so far were only in pico-bootLoader's SD-card archive.
-
-## v0.2
-
-- The game now runs on the [Pico Computer 3](https://github.com/UKTailwind/Pico-Computer-3): HDMI, sound through HDMI or the audio jack, USB controllers, and NES or SNES controllers and a Wii Classic controller on the I/O header. The pin assignment may still change. See [Pico Computer 3](https://github.com/PicoPlus-devel/pico-infonesPlus#pico-computer-3) in the pico-infonesPlus readme. Thanks to javavi.
-- The game now runs on a PCB for the Waveshare RP2350-PiZero, designed by szuping: HDMI, sound through HDMI or the audio jack, a USB controller on the PIO-USB port, NES and SNES controller ports, and a socket for an ESP32 module that connects Bluetooth controllers through [BlueRetro](https://github.com/darthcloud/blueretro). The PCB design is not yet available. See [PCB with Waveshare RP2350-PiZero](https://github.com/PicoPlus-devel/pico-infonesPlus#pcb-with-waveshare-rp2350-pizero) in the pico-infonesPlus readme.
-- NES and SNES controllers on the controller ports are now read with the same timing as a real console, on all boards. Thanks to javavi.
-- Under pico-bootLoader, the settings menu entry that goes back to the bootloader is now called **Return to boot loader**.
-- Fixed: on boards with HSTX video, with *Display Mode* set to DVI, the picture could randomly drop out, and now and then a single line was shown shifted to the right for one frame.
-- Pico Computer 3 (updated 15 November 2026): the NES and SNES controllers on the I/O header moved to other pins. See [Pico Computer 3](https://github.com/PicoPlus-devel/pico-infonesPlus#pico-computer-3) in the pico-infonesPlus readme for the new pins, and download `picoDragonsLair_PicoComputer3_arm.uf2` again.
 
 ## previous changes
 
@@ -56,6 +51,7 @@ Wiring and assembly are the same as for the NES emulator; see the [pico-infonesP
 | Adafruit Metro RP2350 | [picoDragonsLair_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitMetroRP2350_arm.uf2) |
 | Adafruit Fruit Jam | [picoDragonsLair_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitFruitJam_arm_piousb.uf2) |
 | Adafruit Fruit Jam with the Fruit Jam Touch Deck | [picoDragonsLair_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
+| PicoPocket and PicoPocket Royale with a Pico 2 | [picoDragonsLair_PicoPocket_arm.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_PicoPocket_arm.uf2) |
 | Adafruit Feather RP2350 with TLV320DAC3100 | [picoDragonsLair_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 | Waveshare RP2350-PiZero | [picoDragonsLair_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-dragonslair/releases/latest/download/picoDragonsLair_WaveShareRP2350PiZero_arm_piousb.uf2) |
 

@@ -46,6 +46,7 @@
 FRENS_ATTRACT_DIRS("/roms/arcade/DLAIR");
 #include "FrensFonts.h"
 #include "gamepad.h"
+#include "gpio_gamepad.h"
 #include "menu.h"
 #include "menu_settings.h"
 #include "nespad.h"
@@ -784,6 +785,9 @@ static uint32_t readPads(uint16_t wii, uint32_t *pad2)
 #if NES_PIN_CLK_1 != -1
     b |= nespadGameBits(nespad_states_ext[1], nespad_padtype[1]);
 #endif
+    // The handheld's own buttons (HW_CONFIG 20, FRENS_GPIO_GAMEPAD): player 1, with two face
+    // buttons, as a NES pad. 0 on a board without them.
+    b |= io::readGpioGamePad();
     if (wii & (1u << 0)) b |= B::A;
     if (wii & (1u << 1)) b |= B::B;
     if (wii & (1u << 2)) b |= B::SELECT;
