@@ -22,6 +22,7 @@ void splashPage(MenuGfx::Splash &page)
         {nullptr, "@adafruit"},
     };
     page.picture = &splashPicture;
+    page.clip = &splashPictureClip;
     page.title = "Dragon's Lair";
     page.subtitle = "Laserdisc game emulator";
     page.credits = credits;
