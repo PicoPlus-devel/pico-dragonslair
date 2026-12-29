@@ -27,6 +27,7 @@ An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for
 - **Button clicks.** With *Button clicks* in the settings menu, a short click is heard when a button is pressed in the settings. It is off by default.
 - **Messages.** The screen that says which files are missing has a new look.
 - **PicoPocket.** The controller test in the settings menu shows the built-in buttons, and SELECT + UP leaves it. Before, it did not react and the board had to be switched off.
+- **SD card.** When the board was reset during play, the SD card was sometimes not found until the next reset.
 
 See [Graphical menu](https://github.com/PicoPlus-devel/pico-dragonslair#graphical-menu).
 
