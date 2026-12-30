@@ -20,6 +20,8 @@ An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for
 
 ## v0.4
 
+<img src="https://github.com/PicoPlus-devel/pico-dragonslair/raw/main/docs/screenshots/graphical-menu.png" alt="The splash screen, the settings over a running game, the settings of the menu and a message in the Light theme">
+
 - **Settings.** The settings open in a panel, and the game stays visible behind it. The controller test and USB drive mode have a new look as well, and *System info* shows the version, the board and the free space. Changes are saved when the settings are closed.
 - **Select button.** When the game is not on the SD card, Select now opens the settings, where you find USB drive mode. During the game, Select+Start still opens them.
 - **Themes.** Choose Dark, Light or NES grey with *Theme* in the settings menu.
