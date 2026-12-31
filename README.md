@@ -19,7 +19,34 @@ pico-dragonslair runs standalone, or as an application of [pico-bootLoader](http
 
 ***
 
+## Getting started
+
+1. **Flash the emulator.** Download the `.uf2` for your board from the [Releases](https://github.com/PicoPlus-devel/pico-dragonslair/releases) page; the possible configurations are listed under [Supported hardware](#supported-hardware), with the file name for each board and a link to the wiring instructions. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears.
+2. **Prepare the SD card.** Format a microSD card as FAT32 (recommended) or exFAT. The board creates the folder `/roms/arcade/DLAIR` the first time it starts with the card inserted, and shows which files are missing.
+3. **Copy the ROM set.** Copy MAME's `dlair.zip` into `/roms/arcade/DLAIR`, with a card reader, or through *USB drive mode* in the settings menu, which **SELECT** opens from the screen that reports the missing files. The ROM set is not part of this project, and holding the rights to it is the user's responsibility; [Game data](#game-data) describes which versions are accepted and how the files are recognised, and how `updateAll`, included in every release, installs the set from a Windows computer.
+4. **Convert the laserdisc.** The pictures and the sound of the game come from MAME's laserdisc image `dlair.chd`, which `updateAll` does not install. The program `ld2pico` converts it into the file `lair.pld` of about 260 MB on a computer; `ld2pico.exe` for Windows is included in every release. Copy that file into `/roms/arcade/DLAIR` as well, preferably with a card reader; see [The laserdisc](#the-laserdisc).
+5. **Play.** Insert the card and power on the board; the game starts after the splash screen. Press **SELECT** to insert the coins for one credit and **START** to play.
+
+***
+
 ## Screenshots
+
+The [graphical menu](#graphical-menu) of the program:
+
+<table>
+  <tr>
+    <td><img width="250" alt="The splash screen, with an arcade cabinet and the credits" src="docs/screenshots/menu-splash.png" /></td>
+    <td><img width="250" alt="The settings menu over a running game" src="docs/screenshots/menu-settings.png" /></td>
+    <td><img width="250" alt="The settings for the sound and the menu" src="docs/screenshots/menu-settings2.png" /></td>
+  </tr>
+  <tr>
+    <td align="center">Splash screen</td>
+    <td align="center">Settings over the running game</td>
+    <td align="center">More settings</td>
+  </tr>
+</table>
+
+The game:
 
 <table>
   <tr>
@@ -87,7 +114,7 @@ The command-line version has these options; the Windows program always uses the 
 
 The board reads the laserdisc file over the SPI bus of its SD card while the game runs, and the file is sized for that. The pictures are read ahead while the board waits for the next frame; the sound track is read on its own, so a picture that is late does not interrupt the sound. A file made by an earlier version of the converter is refused with a message to convert it again.
 
-When the ROM set or the laserdisc file is missing, the board shows a screen that names what is missing. **SELECT + START** opens the settings menu from that screen; after leaving the menu, the board restarts and looks for the files again.
+When the ROM set or the laserdisc file is missing, the board shows a screen that names what is missing. **SELECT** opens the settings menu from that screen; after leaving the menu, the board restarts and looks for the files again.
 
 ***
 
@@ -186,9 +213,20 @@ The frame rate display (START + A, or *FPS Overlay* in the settings menu) shows 
 
 ## Settings menu
 
-**SELECT + START** opens the settings menu during the game. It offers the screen mode with or without scanlines, the FPS overlay, audio on/off, the external audio output, the volume of the speaker or audio jack on the Fruit Jam, the Feather RP2350 with the TLV320DAC3100, the Olimex RP2040-PICO-PC and the PicoPocket handhelds (a short tune plays while it is selected), *Invert Colors* on the PicoPocket handhelds, the Fruit Jam VU meter, *Reset Game*, the controller test, BOOTSEL mode and USB drive mode. When started from pico-bootLoader, it also offers *Return to boot loader*.
+**SELECT + START** opens the settings menu during the game. It offers the screen mode with or without scanlines, the FPS overlay, audio on/off, the external audio output, the volume of the speaker or audio jack on the Fruit Jam, the Feather RP2350 with the TLV320DAC3100, the Olimex RP2040-PICO-PC and the PicoPocket handhelds (a short tune plays while it is selected), *Invert Colors* on the PicoPocket handhelds, the Fruit Jam VU meter, *Reset Game*, the controller test, BOOTSEL mode, USB drive mode, the [theme, startup tune and button clicks](#graphical-menu) of the menu and *System info*. When started from pico-bootLoader, it also offers *Return to boot loader*.
 
 The settings are stored on the SD card in `/settings_ARC.dat`, a file shared by all arcade games of this family. The game has no save states, and high scores are not kept after a reset or power cycle.
+
+### Graphical menu
+
+<img src="docs/screenshots/graphical-menu.png" alt="The splash screen, the settings over a running game, the settings of the menu and a message about the game files">
+
+- The settings and the messages have the same look, with the colors selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. The settings open in a panel; during a game, the game remains visible around and through it.
+- Changed settings are saved when the settings are closed, also when that is done with an entry such as *Reset Game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board asks for confirmation first.
+- The monitor of the cabinet on the splash screen shows a title screen and a few seconds of the video, repeated for as long as the splash screen is shown.
+- A short tune is played with the splash screen, and the line under the title ends in a firework on its last chord. The game then starts. The tune starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the settings menu. The splash screen is not shown when the emulator is started from pico-bootLoader.
+- With **Button clicks** in the settings menu, a short click is heard when a button is pressed in the settings. It is off by default.
+- **System info** in the settings menu shows the version, the board the program was built for, a QR code that links to this repository, and the available space and size of the SD card, the flash memory, the internal SRAM and PSRAM.
 
 ***
 
@@ -224,6 +262,8 @@ tools/mkartwork.py --footage /tmp/dl_footage --bootloader ../pico-bootLoader/emu
 ```
 
 Afterwards, run the bootloader's `tools/png2raw.py` on the two tiles to rebuild their `.444`/`.555` caches.
+
+The picture of the splash screen (`splash_picture.h`) is made from `assets/SplashPicture.png` with pico_shared's `tools/mkpicture8.py`. The moving picture on the cabinet's monitor is made by the same tool from frames of the laserdisc video, taken with `tools/ld2pico`.
 
 ### The laserdisc converter
 
@@ -264,6 +304,12 @@ python3 hosttest/ppm2png.py hosttest/out/field_001200.ppm
 - miniz (inflate and CRC32): Rich Geldreich and others; see the licence text in [third_party/miniz/miniz.c](third_party/miniz/miniz.c).
 - updateAll, the ROM set installer included in the releases as `updateAll.exe`: [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader/tree/main/updateAll), under the GNU General Public License v3.0, built with miniz and cJSON (MIT licence). Its source is in that repository.
 - Framework, menu, display, audio and controller support: [pico_shared](https://github.com/PicoPlus-devel/pico_shared) and the sister projects listed above.
+
+### Use of AI
+
+The adaptation of the emulation to the RP2350, the board glue, the host harness and the performance and memory work were developed by Frank Hoedemakers with the help of [Anthropic Claude](https://www.anthropic.com/claude) (Opus 5.5, Opus 5.6 and Fable 5.2).
+
+### Licence
 
 pico-dragonslair is distributed under the GNU General Public License v3.0; see [LICENSE](LICENSE).
 

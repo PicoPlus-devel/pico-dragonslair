@@ -10,7 +10,7 @@
  *
  * As in the other arcade games of this family there is no ROM browser: the
  * board boots straight into the game, and only the in-game settings menu
- * (SELECT + START) is used. Two things are read from ROMDIR:
+ * (SELECT + START, or SELECT alone without a game) is used. Two things are read from ROMDIR:
  *   - MAME's dlair.zip (revision F2) as is, or its files unzipped: the Z80
  *     program;
  *   - lair.pld: the laserdisc, converted once on a PC from MAME's dlair.chd by
@@ -45,6 +45,7 @@
 // (bootloader builds only, see pico_shared/attract.h).
 FRENS_ATTRACT_DIRS("/roms/arcade/DLAIR");
 #include "FrensFonts.h"
+#include "arcade_ui.h"
 #include "gamepad.h"
 #include "gpio_gamepad.h"
 #include "menu.h"
@@ -152,7 +153,7 @@ static uint32_t lastVsyncUs = 0;
 // ---------------------------------------------------------------------------
 int8_t g_settings_visibility_dlair[MOPT_COUNT] = {
     [MOPT_EXIT_GAME] = -1,                         // nowhere to exit to: there is no ROM browser
-    [MOPT_RESET_GAME] = 1,
+    [MOPT_RESET_GAME] = 1,                         // only while the game runs, see processPerFrame()
     [MOPT_REBOOT_TO_LOADER] = BOOTLOADER_BUILD,    // return to the bootloader's picker
     [MOPT_SAVE_RESTORE_STATE] = -1,                // no save states
     [MOPT_SCREENMODE] = 1,
@@ -163,8 +164,8 @@ int8_t g_settings_visibility_dlair[MOPT_COUNT] = {
     [MOPT_FRAMESKIP] = 0,
     [MOPT_DISPLAY_MODE] = HSTX && ENABLEDVI,
     [MOPT_EXTERNAL_AUDIO] = EXT_AUDIO_IS_ENABLED,
-    [MOPT_FONT_COLOR] = 0,
-    [MOPT_FONT_BACK_COLOR] = 0,
+    [MOPT_FONT_COLOR] = 1,
+    [MOPT_FONT_BACK_COLOR] = 1,
     [MOPT_FRUITJAM_VUMETER] = ENABLE_VU_METER,
     [MOPT_VOLUME_CONTROL] = FRENS_VOLUME_CONTROL,
     [MOPT_DMG_PALETTE] = 0,                        // Game Boy
@@ -189,6 +190,12 @@ int8_t g_settings_visibility_dlair[MOPT_COUNT] = {
     [MOPT_NES_PALETTE] = 0,                        // NES
     [MOPT_BUTTON_LAYOUT] = 0,                      // NES
     [MOPT_TATE_MODE] = 0,                          // a horizontal game
+    [MOPT_DISABLE_PSRAM] = 0,
+    [MOPT_DATE_TIME] = 0,                          // ROM browser only
+    [MOPT_TEAR_FREE] = 0,
+    [MOPT_REBOOT] = 0,                             // shown regardless
+    [MOPT_BOX_ART] = 0,                            // ROM browser only
+    [MOPT_MENU_TUNE] = 1,                          // no ROM browser that offers it
 };
 
 // The 8:7 modes stretch NES pixels; the laserdisc picture is 4:3 at 320x240,
@@ -225,21 +232,21 @@ static inline uint32_t frameCounter()
 }
 
 // ---------------------------------------------------------------------------
-// Text on the framebuffer, for the error screen and the FPS overlay. pico_shared's
-// putText() only works inside its own menus, but the 8x8 font is exported.
+// Text on the framebuffer, for the FPS overlay; the page without a game is
+// pico_shared's (arcade_ui.h), in the graphical menu's look.
 // ---------------------------------------------------------------------------
-static void screenClear(uint16_t bg)
+static void screenClear()
 {
     for (int y = 0; y < SCREENHEIGHT; y++)
     {
         uint16_t *dst = fbLine(y);
         for (int x = 0; x < SCREENWIDTH; x++)
-            dst[x] = bg;
+            dst[x] = 0;
     }
 }
 
 // col/row in 8x8 cells of the 40x30 screen; col < 0 centres the text.
-static void screenText(int col, int row, const char *s, uint16_t fg, uint16_t bg)
+static void overlayText(int col, int row, const char *s, uint16_t fg, uint16_t bg)
 {
     const int cols = SCREENWIDTH / FONT_CHAR_WIDTH;
     const int len = (int)strlen(s);
@@ -261,22 +268,18 @@ static void screenText(int col, int row, const char *s, uint16_t fg, uint16_t bg
     }
 }
 
-#define SCR_BG rgb(0, 0, 0)
-#define SCR_FG rgb(200, 200, 200)
-#define SCR_HI rgb(255, 64, 64)
-#define SCR_FILE rgb(255, 255, 255)
+static const char NO_GAME_MORE[] = ", with USB drive mode"; // after "SELECT Settings"
 
 static void drawErrorScreen(bool sdOk)
 {
     char buf[48];
-    int row = 2;
+    int row = 3;
 
-    screenClear(SCR_BG);
-    screenText(-1, row++, "picoDragonsLair", SCR_HI, SCR_BG);
-    row++;
+    ArcadeUi::page("picoDragonsLair");
+    ArcadeUi::settingsLine(NO_GAME_MORE);
     if (!sdOk)
     {
-        screenText(1, row++, "No SD card found.", SCR_HI, SCR_BG);
+        ArcadeUi::text(1, row++, "No SD card found.", MenuGfx::WARN);
         row++;
     }
     else
@@ -287,15 +290,15 @@ static void drawErrorScreen(bool sdOk)
             for (int i = 0; i < DL_ROMFILE_COUNT; i++)
                 missing += !(romsFound & (1u << i));
             if (missing == DL_ROMFILE_COUNT)
-                screenText(1, row++, "No Dragon's Lair ROMs (rev. F2)", SCR_HI, SCR_BG);
+                ArcadeUi::text(1, row++, "No Dragon's Lair ROMs (rev. F2)", MenuGfx::WARN);
             else
-                screenText(1, row++, "Incomplete ROM set, missing:", SCR_HI, SCR_BG);
+                ArcadeUi::text(1, row++, "Incomplete ROM set, missing:", MenuGfx::WARN);
             for (int i = 0; i < DL_ROMFILE_COUNT && missing != DL_ROMFILE_COUNT; i++)
             {
                 if (!(romsFound & (1u << i)))
                 {
                     snprintf(buf, sizeof(buf), "  %s", dl_romfiles[i].name);
-                    screenText(1, row++, buf, SCR_FILE, SCR_BG);
+                    ArcadeUi::text(1, row++, buf, MenuGfx::FOLDER);
                 }
             }
             row++;
@@ -303,32 +306,29 @@ static void drawErrorScreen(bool sdOk)
         if (!haveDisc)
         {
             if (discError < 0)
-                screenText(1, row++, "The laserdisc file is missing:", SCR_HI, SCR_BG);
+                ArcadeUi::text(1, row++, "The laserdisc file is missing:", MenuGfx::WARN);
             else if (discError == 4)
-                screenText(1, row++, "Old laserdisc file, convert again:", SCR_HI, SCR_BG);
+                ArcadeUi::text(1, row++, "Old laserdisc file, convert again:", MenuGfx::WARN);
             else
             {
                 snprintf(buf, sizeof(buf), "Cannot use the laserdisc file (%d):", discError);
-                screenText(1, row++, buf, SCR_HI, SCR_BG);
+                ArcadeUi::text(1, row++, buf, MenuGfx::WARN);
             }
             snprintf(buf, sizeof(buf), "  %s", DISCFILE);
-            screenText(1, row++, buf, SCR_FILE, SCR_BG);
+            ArcadeUi::text(1, row++, buf, MenuGfx::FOLDER);
             row++;
         }
     }
 
     row = 15;
-    screenText(1, row++, "Copy MAME's dlair.zip unchanged, or", SCR_FG, SCR_BG);
-    screenText(1, row++, "its files unzipped, to the folder", SCR_FG, SCR_BG);
+    ArcadeUi::text(1, row++, "Copy MAME's dlair.zip unchanged, or", MenuGfx::TEXT);
+    ArcadeUi::text(1, row++, "its files unzipped, to the folder", MenuGfx::TEXT);
     snprintf(buf, sizeof(buf), "  %s", ROMDIR);
-    screenText(1, row++, buf, SCR_FILE, SCR_BG);
+    ArcadeUi::text(1, row++, buf, MenuGfx::FOLDER);
     row++;
-    screenText(1, row++, "Make lair.pld from MAME's dlair.chd", SCR_FG, SCR_BG);
-    screenText(1, row++, "with the ld2pico program (README)", SCR_FG, SCR_BG);
-    screenText(1, row++, "and copy it to the same folder.", SCR_FG, SCR_BG);
-
-    screenText(1, 26, "SELECT+START opens settings, which", SCR_HI, SCR_BG);
-    screenText(1, 27, "can enter USB drive mode.", SCR_HI, SCR_BG);
+    ArcadeUi::text(1, row++, "Make lair.pld from MAME's dlair.chd", MenuGfx::TEXT);
+    ArcadeUi::text(1, row++, "with the ld2pico program (README)", MenuGfx::TEXT);
+    ArcadeUi::text(1, row++, "and copy it to the same folder.", MenuGfx::TEXT);
 }
 
 // ---------------------------------------------------------------------------
@@ -672,7 +672,7 @@ static void __noinline __not_in_flash_func(presentFrame)()
     {
         if (!screenBlank || repaint)
         {
-            screenClear(SCR_BG);
+            screenClear();
             screenBlank = true;
             drawn = true;
         }
@@ -697,7 +697,7 @@ static void __noinline __not_in_flash_func(presentFrame)()
         if (pictureOnScreen())
             blitLines(top, PLD_HEIGHT);
         else
-            screenClear(SCR_BG);
+            screenClear();
         drawn = true;
     }
     repaint = false;
@@ -727,7 +727,7 @@ static void __noinline __not_in_flash_func(presentFrame)()
     if (showFps)
     {
         char s[3] = {(char)('0' + (fps / 10) % 10), (char)('0' + fps % 10), 0};
-        screenText(38, 2, s, rgb(255, 255, 255), rgb(0, 0, 0));
+        overlayText(38, 2, s, rgb(255, 255, 255), rgb(0, 0, 0));
         fpsShown = true;
     }
     else if (fpsShown)
@@ -828,8 +828,8 @@ static int coinFields = 0;
 // insert a coin.
 static void resetInputs()
 {
-    selectUsedAsModifier = false;
-    prevButtons = 0;
+    selectUsedAsModifier = true; // a SELECT still held is no coin
+    prevButtons = ~0u;         // held buttons count as seen
     coinFields = 0;
 }
 
@@ -992,11 +992,19 @@ static void processPerFrame()
 
     if ((buttons & io::GamePadState::Button::SELECT) && (buttons & io::GamePadState::Button::START))
         showSettings = true;
+    if (!haveRoms || !haveDisc)
+    {
+        // no game: SELECT pressed and let go alone, a coin in the game, opens
+        // the settings menu too, as in the other emulators' lists
+        mapInputs(buttons, pad2);
+        showSettings |= coinFields > 0;
+    }
 
     if (showSettings)
     {
         showSettings = false;
         resetInputs();
+        g_settings_visibility_dlair[MOPT_RESET_GAME] = (!haveRoms || !haveDisc) ? -1 : 1;
         int rval = showSettingsMenu(true);
 
         // menu.cpp saves only down the SAVE path; `settings` only ever holds
@@ -1023,7 +1031,10 @@ static void processPerFrame()
     }
 
     if (!haveRoms || !haveDisc)
+    {
+        ArcadeUi::settingsLine(NO_GAME_MORE);
         return;
+    }
 
     memset(audioBuf, 0, sizeof(audioBuf));
     dl_run_field(&machine, mapInputs(buttons, pad2), audioBuf, SAMPLES_PER_FIELD);
@@ -1097,6 +1108,7 @@ int main()
         wiipad_begin();
 #endif
 
+    ArcadeUi::splash(); // it stays while the game is read
     haveRoms = sdOk && loadRoms();
     haveDisc = sdOk && openDisc();
     if (haveRoms && haveDisc)
@@ -1106,7 +1118,7 @@ int main()
 #endif
         dl_init(&machine, &roms, &disc, true, SAMPLERATE);
         machine.ay_level = AY_LEVEL;
-        screenClear(SCR_BG);
+        screenClear();
         screenBlank = true;
     }
     else

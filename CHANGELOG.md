@@ -1,6 +1,6 @@
 # pico-dragonslair
 
-**v0.3.1** adds support for the PicoPocket and PicoPocket Royale handhelds.
+**v0.4** adds a graphical menu, with settings that open over the running game, three color themes and a splash screen with a tune.
 
 An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
@@ -18,16 +18,24 @@ An emulator of the laserdisc arcade game Dragon's Lair (Cinematronics, 1983) for
 
 # Changelog
 
+## v0.4
+
+<img src="https://github.com/PicoPlus-devel/pico-dragonslair/raw/main/docs/screenshots/graphical-menu.png" alt="The splash screen, the settings over a running game, the settings of the menu and a message about the game files">
+
+- **Settings.** The settings open in a panel, and the game stays visible behind it. The controller test and USB drive mode have a new look as well, and *System info* shows the version, the board and the free space. Changes are saved when the settings are closed.
+- **Select button.** When the game is not on the SD card, Select now opens the settings, where you find USB drive mode. During the game, Select+Start still opens them.
+- **Themes.** Choose Dark, Light or NES grey with *Theme* in the settings menu.
+- **Splash screen.** A new splash screen, with a scene of the game on the arcade cabinet, a short 8-bit tune and a small firework. *Startup tune* in the settings menu turns it off.
+- **Button clicks.** With *Button clicks* in the settings menu, a short click is heard when a button is pressed in the settings. It is off by default.
+- **Messages.** The screen that says which files are missing has a new look.
+- **PicoPocket.** The controller test in the settings menu shows the built-in buttons, and SELECT + UP leaves it. Before, it did not react and the board had to be switched off.
+- **SD card.** When the board was reset during play, the SD card was sometimes not found until the next reset.
+
+See [Graphical menu](https://github.com/PicoPlus-devel/pico-dragonslair#graphical-menu).
+
 ## v0.3.1
 
 - **PicoPocket and PicoPocket Royale.** The game now runs on these handhelds with a Raspberry Pi Pico 2, with their own display, buttons and speaker, standalone or started from pico-bootLoader. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-dragonslair#picopocket-and-picopocket-royale) in the readme.
-
-## v0.3
-
-- The game now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-dragonslair#fruit-jam-touch-deck) in the readme.
-- A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
-- *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
-- Includes the changes of v0.2_bl (see [HISTORY.md](https://github.com/PicoPlus-devel/pico-dragonslair/blob/main/HISTORY.md)), which so far were only in pico-bootLoader's SD-card archive.
 
 ## previous changes
 
